@@ -1,7 +1,6 @@
 import type { Component } from 'solid-js'
 import Button, { ButtonSize } from '../Button/Button'
 import Image from '../Image/Image'
-import Newsletter, { NewsletterColorScheme } from '../Newsletter/Newsletter'
 import Text from '../Text/Text'
 import styles from './Footer.module.css'
 
@@ -53,10 +52,6 @@ const Footer: Component<Props> = ({ currentPathname }) => {
                         <Text en='Data&nbsp;protection' de='Datenschutz' />
                     </Button>
                 </a>
-            </div>
-
-            <div class={styles.newsletterBox}>
-                <Newsletter colorScheme={NewsletterColorScheme.LIGHT} />
             </div>
 
             {/* <div class={styles.certificateBox}>
