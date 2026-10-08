@@ -5,7 +5,7 @@ type Props = {
 }
 
 const Link: ParentComponent<Props> = ({ children, linkUrl }) => {
-    if (linkUrl.startsWith('/')) {
+    if (linkUrl.startsWith('/') || linkUrl.startsWith('#')) {
         return (
             <a href={linkUrl}>
                 {children}

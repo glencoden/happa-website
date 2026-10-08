@@ -45,6 +45,33 @@ import Footer from '../components/Footer/Footer.tsx'
     })(document, 'script', 'formitable-sdk', function () {
         window.FT.load('Analytics')
     })
+
+    // Tebi binds #tebi-* links once on window load, which can miss links rendered later by hydrated islands.
+    // Capture clicks on the document instead and send the open message to the widget iframe directly.
+    const tebiMessageTypes: Record<string, string> = {
+        '#tebi-reservations': 'openReservationsWidget',
+        '#tebi-takeaway': 'openTakeawayWidget',
+        '#tebi-giftcards': 'OpenGiftcardsWidget',
+    }
+
+    document.addEventListener(
+        'click',
+        (event) => {
+            const link = (event.target as Element).closest?.('a[href^="#tebi-"]')
+            const type = link && tebiMessageTypes[link.getAttribute('href')!]
+            const iframe = document.querySelector<HTMLIFrameElement>('#tebi_rs_01 iframe')
+
+            if (!type || !iframe) {
+                return
+            }
+
+            event.preventDefault()
+            event.stopPropagation()
+
+            iframe.contentWindow?.postMessage(JSON.stringify({ type }), '*')
+        },
+        true
+    )
 </script>
 
 <html lang='en'>
