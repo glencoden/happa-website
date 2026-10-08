@@ -10,12 +10,6 @@ const TopBar: Component = () => {
                 &nbsp;|&nbsp;
                 <a href='mailto:info@happa-berlin.com'>info@happa-berlin.com</a>
             </p>
-            {/*<a href="#ft-openSubscribe">*/}
-            {/*    <Text*/}
-            {/*        en="Newsletter"*/}
-            {/*        de="Newsletter"*/}
-            {/*    />*/}
-            {/*</a>*/}
         </div>
     )
 }

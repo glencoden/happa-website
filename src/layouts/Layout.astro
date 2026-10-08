@@ -28,24 +28,6 @@ import Footer from '../components/Footer/Footer.tsx'
         background:linear-gradient(#E66465, #9198E5);`
     )
 
-    declare global {
-        interface Window {
-            FT: any
-        }
-    }
-
-    ;(function (d, s, id, h) {
-        var ftjs = d.getElementsByTagName(s)[0]
-        if (d.getElementById(id)) return
-        var js = d.createElement(s)
-        js.id = id
-        js.src = 'https://cdn.formitable.com/sdk/v1/ft.sdk.min.js'
-        h && (js.onload = h)
-        ftjs.parentNode.insertBefore(js, ftjs)
-    })(document, 'script', 'formitable-sdk', function () {
-        window.FT.load('Analytics')
-    })
-
     // Tebi binds #tebi-* links once on window load, which can miss links rendered later by hydrated islands.
     // Capture clicks on the document instead and send the open message to the widget iframe directly.
     const tebiMessageTypes: Record<string, string> = {
